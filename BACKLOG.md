@@ -5,18 +5,19 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Em andamento
 
-- [ ] **M4 — Retenção de logs**: `BackgroundService` ligado a `VIGIA_RETENCAO_DIAS` (default -1).
+- [ ] **M5 — Dashboard Angular 19**: filtros (data/host/sistema/nível/busca), lista paginada,
+  detalhe + linha do tempo de breadcrumbs, usuário na barra superior.
 
 ## A fazer
 
-- [ ] **M5 — Dashboard Angular 19**: filtros (data/host/sistema/nível/busca), lista paginada,
-  detalhe + linha do tempo de breadcrumbs, usuário na barra superior.
 - [ ] **M6 — SDKs de integração**: `Vigia.Client` (.NET) e `vigia-tracker` (Angular 17/19).
 - [ ] **M7 — Documentação**: `api-rest.md`, `integracao-dotnet.md`, `integracao-angular.md`,
   `windows-auth.md`, `arquitetura.md`.
 
 ## Concluído
 
+- [x] **M4 — Retenção de logs**: `ResolvedorRetencao` (env `VIGIA_RETENCAO_DIAS` sobrepõe config,
+  default -1) + `ServicoRetencao` (`BackgroundService` diário). 48 testes.
 - [x] **M3 — API REST + auth**: endpoints pt-br (`/api/eventos`, `/eventos/lote`, `/eventos/{id}`,
   `/sistemas`, `/hosts`, `/resumo`, `/usuario-atual`, `/saude`); ingestão aberta e consulta
   protegida; identidade fake (dev) / Negotiate (corporativo); header `X-Usuario-Autenticado`;

@@ -35,6 +35,8 @@ builder.Services.AddSingleton<IRepositorioEventos>(sp =>
     return new RepositorioEventosDapper(conexao, opcoes.Tabelas.Eventos);
 });
 
+builder.Services.AddHostedService<Vigia.Api.ServicoRetencao>();
+
 var origens = builder.Configuration.GetSection("Vigia:OrigensPermitidas").Get<string[]>()
               ?? ["http://localhost:4200"];
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
