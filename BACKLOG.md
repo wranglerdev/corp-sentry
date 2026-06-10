@@ -5,15 +5,19 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Em andamento
 
-- [ ] **M6 — SDKs de integração**: `Vigia.Client` (.NET) e `vigia-tracker` (Angular 17/19).
-
-## A fazer
-
 - [ ] **M7 — Documentação**: `api-rest.md`, `integracao-dotnet.md`, `integracao-angular.md`,
   `windows-auth.md`, `arquitetura.md`.
 
+## A fazer
+
+_(vazio — todos os marcos do MVP entregues após o M7)_
+
 ## Concluído
 
+- [x] **M6 — SDKs de integração**: `Vigia.Client` (.NET, multi-target net8/net10) com
+  `VigiaClient`, `AddVigia` e `ProvedorLogVigia` (captura do `ILogger`); `vigia-tracker`
+  (Angular) com núcleo agnóstico (trilha/breadcrumbs + envio) e adaptadores `provideVigia`
+  (standalone/19), `provedoresVigia` (NgModule/17), `VigiaErrorHandler` e `vigiaInterceptor`.
 - [x] **M5 — Dashboard Angular 19**: shell com `BarraUsuarioComponent` (usuário logado),
   `PainelEventosComponent` (presets de data em chips, selects de sistema/host/nível, busca,
   cards de resumo, lista paginada) e `DetalheEventoComponent` (stacktrace + linha do tempo de
