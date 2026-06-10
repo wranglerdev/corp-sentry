@@ -5,12 +5,11 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Em andamento
 
-- [ ] **M2 — Infra (Dapper + SQL)**: `RepositorioEventosDapper`, `OpcoesVigia`, geração
-  do `criar-tabelas.sql` a partir da config; teste de integração opcional (MSSQL/Podman).
-
-## A fazer
 - [ ] **M3 — API REST + auth**: endpoints pt-br, ingestão aberta, consulta protegida,
   identidade fake/Negotiate, header `X-Usuario-Autenticado`.
+
+## A fazer
+
 - [ ] **M4 — Retenção de logs**: `BackgroundService` ligado a `VIGIA_RETENCAO_DIAS` (default -1).
 - [ ] **M5 — Dashboard Angular 19**: filtros (data/host/sistema/nível/busca), lista paginada,
   detalhe + linha do tempo de breadcrumbs, usuário na barra superior.
@@ -20,6 +19,10 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Concluído
 
+- [x] **M2 — Infra (Dapper + SQL)**: `OpcoesVigia`/`TabelasVigia` (nomes configuráveis),
+  `ConstrutorFiltroSql` (WHERE parametrizado, testado sem banco), `RepositorioEventosDapper`
+  (CRUD/consulta/distintos/resumo/retenção/`GarantirEsquema`). Teste de integração opcional
+  via `VIGIA_TEST_CONN`. 38 testes verdes.
 - [x] **M1 — Core (domínio + TDD)**: modelos (`Evento`, `EventoEntradaDto`, `Breadcrumb`,
   `FiltroEventos`, `PaginaResultado`, `ResumoNivel`, `Niveis`), regras (`ValidadorEvento`,
   `FabricaEvento`, `PoliticaRetencao`, `GeradorScriptSql`) e interfaces
