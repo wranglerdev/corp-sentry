@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Vigia.Api/Vigia.Api.csproj" />
+  <Project Path="Vigia.Core/Vigia.Core.csproj" />
+  <Project Path="Vigia.Infra/Vigia.Infra.csproj" />
+  <Project Path="Vigia.Tests/Vigia.Tests.csproj" />
+</Solution>
