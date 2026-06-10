@@ -1,0 +1,99 @@
+<section class="painel">
+  <!-- Filtros -->
+  <div class="filtros">
+    <div class="presets">
+      @for (p of presets; track p.rotulo) {
+        <button class="chip" [class.ativo]="presetAtivo() === p" (click)="definirPreset(p)">
+          {{ p.rotulo }}
+        </button>
+      }
+    </div>
+
+    <div class="campos">
+      <label>
+        Sistema
+        <select [ngModel]="sistema()" (ngModelChange)="sistema.set($event); aplicarFiltros()">
+          <option value="">Todos</option>
+          @for (s of sistemas(); track s) { <option [value]="s">{{ s }}</option> }
+        </select>
+      </label>
+
+      <label>
+        Host
+        <select [ngModel]="host()" (ngModelChange)="host.set($event); aplicarFiltros()">
+          <option value="">Todos</option>
+          @for (h of hosts(); track h) { <option [value]="h">{{ h }}</option> }
+        </select>
+      </label>
+
+      <label>
+        Nível
+        <select [ngModel]="nivel()" (ngModelChange)="nivel.set($event); aplicarFiltros()">
+          <option value="">Todos</option>
+          <option value="Erro">Erro</option>
+          <option value="Aviso">Aviso</option>
+          <option value="Info">Info</option>
+        </select>
+      </label>
+
+      <label class="busca">
+        Busca
+        <input type="search" placeholder="mensagem ou exceção…"
+          [ngModel]="busca()" (keyup.enter)="busca.set($any($event.target).value); aplicarFiltros()" />
+      </label>
+
+      <button class="limpar" (click)="limpar()">Limpar filtros</button>
+    </div>
+
+    <!-- Resumo por nível -->
+    <div class="cards">
+      <div class="card erro"><span class="num">{{ contagem('Erro') }}</span><span>Erros</span></div>
+      <div class="card aviso"><span class="num">{{ contagem('Aviso') }}</span><span>Avisos</span></div>
+      <div class="card info"><span class="num">{{ contagem('Info') }}</span><span>Infos</span></div>
+    </div>
+  </div>
+
+  <div class="conteudo" [class.com-detalhe]="selecionado()">
+    <!-- Lista -->
+    <div class="lista">
+      @if (carregando()) {
+        <p class="aviso-vazio">Carregando…</p>
+      } @else if (resultado()) {
+        @let r = resultado()!;
+        @if (r.itens.length === 0) {
+          <p class="aviso-vazio">Nenhum evento encontrado para os filtros atuais.</p>
+        } @else {
+          <table>
+            <thead>
+              <tr><th>Nível</th><th>Quando</th><th>Sistema</th><th>Host</th><th>Mensagem</th></tr>
+            </thead>
+            <tbody>
+              @for (e of r.itens; track e.id) {
+                <tr (click)="abrir(e)" [class.sel]="selecionado()?.id === e.id">
+                  <td><span class="etiqueta nivel-{{ e.nivel }}">{{ e.nivel }}</span></td>
+                  <td class="quando">{{ e.ocorridoEm | date:'dd/MM HH:mm:ss' }}</td>
+                  <td>{{ e.sistema }}</td>
+                  <td class="host">{{ e.host }}</td>
+                  <td class="msg">{{ e.mensagem }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+
+          <div class="paginacao">
+            <button (click)="irPagina(-1)" [disabled]="pagina() <= 1">‹ Anterior</button>
+            <span>Página {{ pagina() }} de {{ totalPaginas() }} — {{ r.total }} evento(s)</span>
+            <button (click)="irPagina(1)" [disabled]="pagina() >= totalPaginas()">Próxima ›</button>
+          </div>
+        }
+      } @else {
+        <p class="aviso-vazio">Não foi possível carregar os eventos. Verifique a API.</p>
+      }
+    </div>
+
+    <!-- Detalhe -->
+    @if (selecionado(); as ev) {
+      <vigia-detalhe-evento [evento]="ev" (fechar)="fechar()" />
+    }
+  </div>
+</section>
