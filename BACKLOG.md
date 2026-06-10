@@ -5,13 +5,10 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Em andamento
 
-- [ ] **M1 — Core (domínio + TDD)**: `Evento`, `EventoEntradaDto`, `FiltroEventos`,
-  interfaces, `PoliticaRetencao`, `GeradorScriptSql`.
-
-## A fazer
-
 - [ ] **M2 — Infra (Dapper + SQL)**: `RepositorioEventosDapper`, `OpcoesVigia`, geração
   do `criar-tabelas.sql` a partir da config; teste de integração opcional (MSSQL/Podman).
+
+## A fazer
 - [ ] **M3 — API REST + auth**: endpoints pt-br, ingestão aberta, consulta protegida,
   identidade fake/Negotiate, header `X-Usuario-Autenticado`.
 - [ ] **M4 — Retenção de logs**: `BackgroundService` ligado a `VIGIA_RETENCAO_DIAS` (default -1).
@@ -23,6 +20,10 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Concluído
 
+- [x] **M1 — Core (domínio + TDD)**: modelos (`Evento`, `EventoEntradaDto`, `Breadcrumb`,
+  `FiltroEventos`, `PaginaResultado`, `ResumoNivel`, `Niveis`), regras (`ValidadorEvento`,
+  `FabricaEvento`, `PoliticaRetencao`, `GeradorScriptSql`) e interfaces
+  (`IRepositorioEventos`, `IProvedorIdentidade`). 33 testes xUnit verdes.
 - [x] **M0 — Scaffold**: `git init`, estrutura de pastas, solução .NET 10 (`backend/Vigia.slnx`
   com Core/Infra/Api/Tests), SDK .NET (`clients/dotnet/Vigia.Client`), app Angular 19
   (`frontend/vigia-dashboard`), `BACKLOG.md`, `README.md`, `.gitignore`.
