@@ -5,12 +5,10 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Em andamento
 
-- [ ] **M3 — API REST + auth**: endpoints pt-br, ingestão aberta, consulta protegida,
-  identidade fake/Negotiate, header `X-Usuario-Autenticado`.
+- [ ] **M4 — Retenção de logs**: `BackgroundService` ligado a `VIGIA_RETENCAO_DIAS` (default -1).
 
 ## A fazer
 
-- [ ] **M4 — Retenção de logs**: `BackgroundService` ligado a `VIGIA_RETENCAO_DIAS` (default -1).
 - [ ] **M5 — Dashboard Angular 19**: filtros (data/host/sistema/nível/busca), lista paginada,
   detalhe + linha do tempo de breadcrumbs, usuário na barra superior.
 - [ ] **M6 — SDKs de integração**: `Vigia.Client` (.NET) e `vigia-tracker` (Angular 17/19).
@@ -19,6 +17,10 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Concluído
 
+- [x] **M3 — API REST + auth**: endpoints pt-br (`/api/eventos`, `/eventos/lote`, `/eventos/{id}`,
+  `/sistemas`, `/hosts`, `/resumo`, `/usuario-atual`, `/saude`); ingestão aberta e consulta
+  protegida; identidade fake (dev) / Negotiate (corporativo); header `X-Usuario-Autenticado`;
+  CORS; comando `gerar-sql`. Testes WebApplicationFactory + integração real no MSSQL (Podman). 46 testes.
 - [x] **M2 — Infra (Dapper + SQL)**: `OpcoesVigia`/`TabelasVigia` (nomes configuráveis),
   `ConstrutorFiltroSql` (WHERE parametrizado, testado sem banco), `RepositorioEventosDapper`
   (CRUD/consulta/distintos/resumo/retenção/`GarantirEsquema`). Teste de integração opcional
