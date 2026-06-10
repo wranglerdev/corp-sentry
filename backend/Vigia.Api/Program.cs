@@ -67,10 +67,18 @@ app.UseAuthorization();
 
 app.MapearEndpointsVigia();
 
-// Criação opcional da tabela no startup (cômodo em dev).
+// Criação opcional da tabela no startup (cômodo em dev). Não derruba a API se o banco
+// ainda não existe — o DBA pode rodar scripts/criar-tabelas.sql depois.
 var opcoesApp = app.Services.GetRequiredService<IOptions<OpcoesVigia>>().Value;
 if (opcoesApp.CriarTabelasNoStartup)
-    await app.Services.GetRequiredService<IRepositorioEventos>().GarantirEsquema();
+{
+    try { await app.Services.GetRequiredService<IRepositorioEventos>().GarantirEsquema(); }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex, "Não foi possível garantir o esquema no startup. " +
+            "Rode scripts/criar-tabelas.sql manualmente.");
+    }
+}
 
 app.Run();
 

@@ -5,8 +5,7 @@ para **Concluído** com o hash do commit (TDD: teste primeiro → implementaçã
 
 ## Em andamento
 
-- [ ] **M7 — Documentação**: `api-rest.md`, `integracao-dotnet.md`, `integracao-angular.md`,
-  `windows-auth.md`, `arquitetura.md`.
+_(nada — MVP completo)_
 
 ## A fazer
 
@@ -14,6 +13,8 @@ _(vazio — todos os marcos do MVP entregues após o M7)_
 
 ## Concluído
 
+- [x] **M7 — Documentação**: `arquitetura.md`, `api-rest.md`, `integracao-dotnet.md`,
+  `integracao-angular.md` (17 e 19), `windows-auth.md` (simulação + migração) e índice no README.
 - [x] **M6 — SDKs de integração**: `Vigia.Client` (.NET, multi-target net8/net10) com
   `VigiaClient`, `AddVigia` e `ProvedorLogVigia` (captura do `ILogger`); `vigia-tracker`
   (Angular) com núcleo agnóstico (trilha/breadcrumbs + envio) e adaptadores `provideVigia`

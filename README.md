@@ -35,9 +35,15 @@ podman run -d --name vigia-mssql -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Vigia!
 ### 2. Gerar o script de tabelas (nomes vêm do appsettings) e aplicar
 
 ```bash
+# Crie o database uma vez (o script gerado cria apenas a TABELA):
+#   CREATE DATABASE Vigia;
 dotnet run --project backend/Vigia.Api -- gerar-sql   # gera scripts/criar-tabelas.sql
 # aplique scripts/criar-tabelas.sql no banco (DBA / sqlcmd / Azure Data Studio)
 ```
+
+> Em dev, com `Vigia:CriarTabelasNoStartup: true`, a API cria a **tabela** automaticamente
+> ao subir (desde que o **database** já exista). Se o banco não existir, a API sobe mesmo
+> assim e apenas registra um aviso.
 
 > Para **renomear as tabelas** antes de criar: edite `Vigia:Tabelas` no
 > `backend/Vigia.Api/appsettings.json`, regenere o script e aplique.
@@ -58,8 +64,19 @@ cd frontend/vigia-dashboard && npm install && ng serve
 
 ```bash
 dotnet test backend/Vigia.slnx
-cd frontend/vigia-dashboard && ng test
+cd frontend/vigia-dashboard && ng test --watch=false --browsers=ChromeHeadless
 ```
+
+> Para rodar o teste de integração real do banco: defina `VIGIA_TEST_CONN` apontando para
+> um MSSQL (ex.: o container Podman) antes do `dotnet test`. Sem a variável, ele é ignorado.
+
+## Documentação
+
+- [`docs/arquitetura.md`](docs/arquitetura.md) — visão geral e decisões
+- [`docs/api-rest.md`](docs/api-rest.md) — endpoints REST (pt-br)
+- [`docs/integracao-dotnet.md`](docs/integracao-dotnet.md) — trackear apps .NET
+- [`docs/integracao-angular.md`](docs/integracao-angular.md) — trackear apps Angular 17 e 19
+- [`docs/windows-auth.md`](docs/windows-auth.md) — simulação no Linux e migração ao corporativo
 
 ## Configuração principal (`backend/Vigia.Api/appsettings.json`)
 
