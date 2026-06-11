@@ -1,12 +1,12 @@
 using Dapper;
-using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
 using Vigia.Core.Abstracoes;
 using Vigia.Core.Modelos;
 using Vigia.Core.Regras;
 
 namespace Vigia.Infra;
 
-/// <summary>Repositório de eventos sobre MSSQL via Dapper. Nome da tabela vem da config.</summary>
+/// <summary>Repositório de eventos sobre SQLite via Dapper. Nome da tabela vem da config.</summary>
 public sealed class RepositorioEventosDapper : IRepositorioEventos
 {
     private readonly string _conexao;
@@ -27,19 +27,19 @@ public sealed class RepositorioEventosDapper : IRepositorioEventos
         "@Sistema,@Host,@Ambiente,@Nivel,@Mensagem,@ExcecaoTipo,@StackTrace," +
         "@Url,@UsuarioApp,@SessaoId,@Breadcrumbs,@DadosExtras,@OcorridoEm,@RecebidoEm";
 
-    private SqlConnection Conexao() => new(_conexao);
+    private SqliteConnection Conexao() => new(_conexao);
 
     public async Task<long> Inserir(Evento evento, CancellationToken ct = default)
     {
         await using var con = Conexao();
-        var sql = $"INSERT INTO [dbo].[{_tabela}] ({Colunas}) OUTPUT INSERTED.[Id] VALUES ({Valores});";
+        var sql = $"INSERT INTO [{_tabela}] ({Colunas}) VALUES ({Valores}) RETURNING [Id];";
         return await con.ExecuteScalarAsync<long>(new CommandDefinition(sql, evento, cancellationToken: ct));
     }
 
     public async Task InserirLote(IEnumerable<Evento> eventos, CancellationToken ct = default)
     {
         await using var con = Conexao();
-        var sql = $"INSERT INTO [dbo].[{_tabela}] ({Colunas}) VALUES ({Valores});";
+        var sql = $"INSERT INTO [{_tabela}] ({Colunas}) VALUES ({Valores});";
         await con.ExecuteAsync(new CommandDefinition(sql, eventos, cancellationToken: ct));
     }
 
@@ -52,10 +52,10 @@ public sealed class RepositorioEventosDapper : IRepositorioEventos
         p.Add("tamanho", filtro.TamanhoPagina);
 
         var sql = $"""
-            SELECT COUNT(*) FROM [dbo].[{_tabela}] {f.Where};
-            SELECT [Id],{Colunas} FROM [dbo].[{_tabela}] {f.Where}
+            SELECT COUNT(*) FROM [{_tabela}] {f.Where};
+            SELECT [Id],{Colunas} FROM [{_tabela}] {f.Where}
             ORDER BY [OcorridoEm] DESC
-            OFFSET @deslocamento ROWS FETCH NEXT @tamanho ROWS ONLY;
+            LIMIT @tamanho OFFSET @deslocamento;
             """;
 
         await using var con = Conexao();
@@ -68,21 +68,21 @@ public sealed class RepositorioEventosDapper : IRepositorioEventos
     public async Task<Evento?> ObterPorId(long id, CancellationToken ct = default)
     {
         await using var con = Conexao();
-        var sql = $"SELECT [Id],{Colunas} FROM [dbo].[{_tabela}] WHERE [Id] = @id;";
+        var sql = $"SELECT [Id],{Colunas} FROM [{_tabela}] WHERE [Id] = @id;";
         return await con.QuerySingleOrDefaultAsync<Evento>(new CommandDefinition(sql, new { id }, cancellationToken: ct));
     }
 
     public async Task<IReadOnlyList<string>> ListarSistemas(CancellationToken ct = default)
     {
         await using var con = Conexao();
-        var sql = $"SELECT DISTINCT [Sistema] FROM [dbo].[{_tabela}] ORDER BY [Sistema];";
+        var sql = $"SELECT DISTINCT [Sistema] FROM [{_tabela}] ORDER BY [Sistema];";
         return (await con.QueryAsync<string>(new CommandDefinition(sql, cancellationToken: ct))).AsList();
     }
 
     public async Task<IReadOnlyList<string>> ListarHosts(CancellationToken ct = default)
     {
         await using var con = Conexao();
-        var sql = $"SELECT DISTINCT [Host] FROM [dbo].[{_tabela}] ORDER BY [Host];";
+        var sql = $"SELECT DISTINCT [Host] FROM [{_tabela}] ORDER BY [Host];";
         return (await con.QueryAsync<string>(new CommandDefinition(sql, cancellationToken: ct))).AsList();
     }
 
@@ -91,7 +91,7 @@ public sealed class RepositorioEventosDapper : IRepositorioEventos
         var f = ConstrutorFiltroSql.Construir(filtro);
         var sql = $"""
             SELECT [Nivel] AS Nivel, COUNT(*) AS Quantidade
-            FROM [dbo].[{_tabela}] {f.Where}
+            FROM [{_tabela}] {f.Where}
             GROUP BY [Nivel];
             """;
         await using var con = Conexao();
@@ -101,7 +101,7 @@ public sealed class RepositorioEventosDapper : IRepositorioEventos
     public async Task<int> RemoverAnterioresA(DateTime corte, CancellationToken ct = default)
     {
         await using var con = Conexao();
-        var sql = $"DELETE FROM [dbo].[{_tabela}] WHERE [OcorridoEm] < @corte;";
+        var sql = $"DELETE FROM [{_tabela}] WHERE [OcorridoEm] < @corte;";
         return await con.ExecuteAsync(new CommandDefinition(sql, new { corte }, cancellationToken: ct));
     }
 

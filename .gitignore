@@ -13,3 +13,8 @@ dist/
 # Ambiente
 *.env
 .DS_Store
+
+# Banco SQLite gerado em runtime
+*.db
+*.db-shm
+*.db-wal

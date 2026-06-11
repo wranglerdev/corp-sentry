@@ -17,8 +17,8 @@ public class GeradorScriptSqlTests
     public void Script_e_idempotente()
     {
         var sql = GeradorScriptSql.Gerar("VIGIA_EVENTOS");
-        Assert.Contains("IF OBJECT_ID", sql);
-        Assert.Contains("IF NOT EXISTS", sql);
+        Assert.Contains("CREATE TABLE IF NOT EXISTS", sql);
+        Assert.Contains("CREATE INDEX IF NOT EXISTS", sql);
     }
 
     [Theory]

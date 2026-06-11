@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
 using Vigia.Core.Modelos;
 using Vigia.Core.Regras;
 using Vigia.Infra;
@@ -7,8 +7,8 @@ using Xunit;
 namespace Vigia.Tests.Infra;
 
 /// <summary>
-/// Testes de integração reais contra MSSQL. Só rodam quando a variável de ambiente
-/// VIGIA_TEST_CONN está definida (ex.: container Podman). Caso contrário, são ignorados.
+/// Testes de integração reais contra SQLite. Só rodam quando a variável de ambiente
+/// VIGIA_TEST_CONN está definida (ex.: "Data Source=vigia-teste.db"). Caso contrário, são ignorados.
 /// </summary>
 public class RepositorioEventosIntegracaoTests
 {
@@ -50,9 +50,9 @@ public class RepositorioEventosIntegracaoTests
         }
         finally
         {
-            await using var con = new SqlConnection(Conexao);
+            await using var con = new SqliteConnection(Conexao);
             await con.OpenAsync();
-            await using var cmd = new SqlCommand($"DROP TABLE IF EXISTS [dbo].[{tabela}];", con);
+            await using var cmd = new SqliteCommand($"DROP TABLE IF EXISTS [{tabela}];", con);
             await cmd.ExecuteNonQueryAsync();
         }
     }
